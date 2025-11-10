@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-all">
+  <h1>Photo Gallery</h1>
+
+  <div class="filters">
+    <button onclick="filterImages('all', 'bg-all')" class="active">All Photos</button>
+    <button onclick="filterImages('nature', 'bg-nature')">Nature 🏞️</button>
+    <button onclick="filterImages('city', 'bg-city')">City Lights 🏙️</button>
+    <button onclick="filterImages('dressing', 'bg-dressing')">Dressing 👗</button>
+    <button onclick="filterImages('food', 'bg-food')">Food 🍲</button>
+    <button onclick="filterImages('abstract', 'bg-abstract')">Abstract Art ✨</button>
+  </div>
+
+  <div class="gallery-container">
+    <!-- NATURE -->
+    <div class="gallery-item nature" data-index="0" onclick="openLightbox(0)">
+      <img src="https://picsum.photos/id/1018/600/400" alt="Majestic mountains and river in Gilgit-Baltistan.">
+    </div>
+    <div class="gallery-item nature" data-index="1" onclick="openLightbox(1)">
+      <img src="https://picsum.photos/id/1021/600/400" alt="A serene view of Naltar Valley's turquoise lake.">
+    </div>
+    <div class="gallery-item nature" data-index="2" onclick="openLightbox(2)">
+      <img src="https://picsum.photos/id/1003/600/400" alt="Beautiful sunlit peaks of the Karakoram range.">
+    </div>
+    <div class="gallery-item nature" data-index="3" onclick="openLightbox(3)">
+      <img src="https://picsum.photos/id/1020/600/400" alt="Sunset over a calm beach in Balochistan.">
+    </div>
+
+    <!-- DRESSING -->
+    <div class="gallery-item dressing" data-index="4" onclick="openLightbox(4)">
+      <img src="https://picsum.photos/id/1005/600/400" alt="Colorful embroidered Sindhi Rilli design.">
+    </div>
+    <div class="gallery-item dressing" data-index="5" onclick="openLightbox(5)">
+      <img src="https://picsum.photos/id/1027/600/400" alt="A traditional Balochi mirror-work dress.">
+    </div>
+    <div class="gallery-item dressing" data-index="6" onclick="openLightbox(6)">
+      <img src="https://picsum.photos/id/1050/600/400" alt="Punjabi cultural wedding attire with heavy embellishments.">
+    </div>
+    <div class="gallery-item dressing" data-index="7" onclick="openLightbox(7)">
+      <img src="https://picsum.photos/id/1060/600/400" alt="Khyber Pakhtunkhwa's traditional Pashtun turban and shawl.">
+    </div>
+
+    <!-- FOOD -->
+    <div class="gallery-item food" data-index="8" onclick="openLightbox(8)">
+      <img src="https://picsum.photos/id/1080/600/400" alt="A plate of delicious Chicken Biryani.">
+    </div>
+    <div class="gallery-item food" data-index="9" onclick="openLightbox(9)">
+      <img src="https://picsum.photos/id/1084/600/400" alt="Savory Pakistani Halwa Puri breakfast platter.">
+    </div>
+    <div class="gallery-item food" data-index="10" onclick="openLightbox(10)">
+      <img src="https://picsum.photos/id/1081/600/400" alt="Hot and fresh Chapli Kebabs served with naan.">
+    </div>
+    <div class="gallery-item food" data-index="11" onclick="openLightbox(11)">
+      <img src="https://picsum.photos/id/1082/600/400" alt="Sweet traditional Pakistani dessert, Kheer or Jalebi.">
+    </div>
+
+    <!-- CITY -->
+    <div class="gallery-item city" data-index="12" onclick="openLightbox(12)">
+      <img src="https://picsum.photos/id/1031/600/400" alt="Neon-lit cityscape at night.">
+    </div>
+    <div class="gallery-item city" data-index="13" onclick="openLightbox(13)">
+      <img src="https://picsum.photos/id/1043/600/400" alt="Skyscrapers under a clear blue sky.">
+    </div>
+
+    <!-- ABSTRACT -->
+    <div class="gallery-item abstract" data-index="14" onclick="openLightbox(14)">
+      <img src="https://picsum.photos/id/1058/600/400" alt="Vibrant, swirling colors.">
+    </div>
+    <div class="gallery-item abstract" data-index="15" onclick="openLightbox(15)">
+      <img src="https://picsum.photos/id/1074/600/400" alt="Geometric lines on a wall.">
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="close-btn" title="Close">&times;</span>
+    <div class="lightbox-content">
+      <a class="prev" onclick="plusSlides(-1, event)" title="Previous Image">&#10094;</a>
+      <img id="lightbox-img" src="" alt="Full-size image view">
+      <a class="next" onclick="plusSlides(1, event)" title="Next Image">&#10095;</a>
+      <div id="caption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
